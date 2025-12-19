@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 موقعي على Render</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-rocket"></i>
+                <span>RenderDemo</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="#features"><i class="fas fa-star"></i> المميزات</a></li>
+                <li><a href="#status"><i class="fas fa-chart-line"></i> الحالة</a></li>
+                <li><a href="#api"><i class="fas fa-code"></i> API</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1><i class="fas fa-bolt"></i> نشر سحابي في 5 دقائق!</h1>
+            <p class="subtitle">موقعك الشخصي/الخدمة جاهزة على Render.com بألوان جذابة وتصميم عصري</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <i class="fas fa-stopwatch"></i>
+                    <h3>5 دقائق</h3>
+                    <p>وقت النشر</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>مجاني</h3>
+                    <p>للأبد</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <i class="fas fa-server"></i>
+                    <h3>750 ساعة</h3>
+                    <p>شهريًا</p>
+                </div>
+            </div>
+        </div>
+        <div class="wave"></div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section id="features" class="features">
+        <h2><i class="fas fa-crown"></i> مميزات الخدمة</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon" style="background: #e3f2fd;">
+                    <i class="fas fa-shield-alt" style="color: #1565c0;"></i>
+                </div>
+                <h3>SSL مجاني</h3>
+                <p>شهادة أمان HTTPS تلقائية ومجانية</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: #f3e5f5;">
+                    <i class="fas fa-sync-alt" style="color: #7b1fa2;"></i>
+                </div>
+                <h3>نشر تلقائي</h3>
+                <p>تحديث الموقع تلقائيًا مع كل push على GitHub</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: #e8f5e9;">
+                    <i class="fas fa-database" style="color: #2e7d32;"></i>
+                </div>
+                <h3>قاعدة بيانات</h3>
+                <p>PostgreSQL مجانية مع كل مشروع</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: #fff3e0;">
+                    <i class="fas fa-globe" style="color: #ef6c00;"></i>
+                </div>
+                <h3>نطاق فرعي</h3>
+                <p>your-app.onrender.com مجانًا</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الحالة -->
+    <section id="status" class="status">
+        <h2><i class="fas fa-heartbeat"></i> حالة النظام</h2>
+        <div class="status-container">
+            <div class="status-card">
+                <h3><i class="fas fa-clock"></i> الوقت الحقيقي</h3>
+                <div class="time-display" id="currentTime">--:--:--</div>
+                <div class="date-display" id="currentDate">--/--/----</div>
+            </div>
+            
+            <div class="status-card">
+                <h3><i class="fas fa-server"></i> معلومات النظام</h3>
+                <div class="info-item">
+                    <span>معرف الطلب:</span>
+                    <span id="requestId">---</span>
+                </div>
+                <div class="info-item">
+                    <span>حالة الخادم:</span>
+                    <span class="status-badge active">نشط <i class="fas fa-check-circle"></i></span>
+                </div>
+                <div class="info-item">
+                    <span>الوقت المنقضي:</span>
+                    <span id="uptime">0 ثانية</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="btn primary" onclick="fetchData()">
+                <i class="fas fa-sync-alt"></i> تحديث البيانات
+            </button>
+            <button class="btn secondary" onclick="showNotification()">
+                <i class="fas fa-bell"></i> تجربة الإشعار
+            </button>
+            <button class="btn success" onclick="changeTheme()">
+                <i class="fas fa-palette"></i> تغيير الألوان
+            </button>
+        </div>
+    </section>
+
+    <!-- قسم API -->
+    <section id="api" class="api-section">
+        <h2><i class="fas fa-code"></i> واجهة برمجة التطبيقات (API)</h2>
+        <div class="api-container">
+            <div class="api-demo">
+                <h3>جرب API الآن:</h3>
+                <div class="endpoint">
+                    <code>GET /api/health</code>
+                    <button class="btn small" onclick="testAPI('health')">جرب</button>
+                </div>
+                <div class="endpoint">
+                    <code>GET /api/info</code>
+                    <button class="btn small" onclick="testAPI('info')">جرب</button>
+                </div>
+                
+                <div class="response-box">
+                    <h4>الاستجابة:</h4>
+                    <pre id="apiResponse">{ "message": "اضغط على أي زر أعلاه" }</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم النشر السريع -->
+    <section class="deploy">
+        <h2><i class="fas fa-cloud-upload-alt"></i> كيف تنشر في 5 دقائق؟</h2>
+        <ol class="steps">
+            <li>انسخ هذا الكود إلى مستودع GitHub جديد</li>
+            <li>سجل في <a href="https://render.com" target="_blank">Render.com</a> (مجاني)</li>
+            <li>اختر "New Web Service" واربط مع GitHub</li>
+            <li>اضبط الإعدادات (اختر Node.js أو Static)</li>
+            <li>انقر "Create Web Service" وانتظر دقيقة!</li>
+        </ol>
+        <div class="timer" id="deployTimer">⏱️ الوقت المقدر: 5 دقائق</div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-cloud"></i> Render Demo
+            </div>
+            <p>نشر سحابي سريع وسهل | تم التطوير في 5 دقائق فقط</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p class="copyright">© 2024 جميع الحقوق محفوظة | تم النشر على Render.com</p>
+        </div>
+    </footer>
+
+    <!-- إشعارات -->
+    <div id="notification" class="notification">
+        <span id="notificationText">مرحبًا! هذا إشعار تجريبي</span>
+        <button onclick="hideNotification()">✕</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
